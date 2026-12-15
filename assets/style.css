@@ -326,4 +326,4 @@ footer small{color:var(--grey);font-size:13.5px}
   .pill-m{font-size:15px;padding:8px 18px 8px 10px}
   .pill-m .dot{width:28px;height:28px}
 }
-@media (max-width:560px){.poster strong{padding-right:62px;font-size:28px}}
+@media (max-width:560px){.yt:not(.tall) .poster strong{padding-right:62px;font-size:28px}}
