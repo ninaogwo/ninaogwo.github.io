@@ -35,6 +35,9 @@ ul.ticks{list-style:none;padding:0;margin:8px 0 14px}
 ul.ticks li{padding:10px 14px 10px 40px;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
 ul.ticks li:before{content:"✓";position:absolute;left:15px;top:9px;color:var(--gold);font-weight:700}
 .flyer{padding:28px 0 6px;border:0}.flyer img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 30px rgba(41,25,46,.18)}
+.planner{display:flex;gap:20px;align-items:flex-start}.planner img{width:130px;height:auto;border-radius:6px;box-shadow:0 8px 20px rgba(41,25,46,.2);flex:none}
+.btn{display:block;text-align:center;margin-top:10px;background:var(--plum);color:var(--cream);font-weight:700;padding:12px 18px;border-radius:40px;text-decoration:none}.btn.outline{background:transparent;color:var(--plum);border:2px solid var(--plum)}
+@media(max-width:480px){.planner{flex-direction:column;align-items:center}.planner img{width:170px}}
 .picture{background:var(--plum);color:var(--cream);border-radius:16px;padding:24px 22px;margin-top:6px}
 .picture p{margin:0}
 .nina{display:flex;gap:18px;align-items:center}
@@ -88,7 +91,18 @@ footer a{color:var(--plum)}
 <section>
   <div class="nina">
     <img src="../assets/img/nina-portrait.webp" alt="Nina Ogwo">
-    <p><strong>Nina Ogwo</strong> is an architect, author of more than 20 books, TEDx speaker and gospel reggae artist. She has taught goal setting for years, and her new planner, <em>From Goals to Gold</em>, is now on Amazon.</p>
+    <p><strong>Nina Ogwo</strong> is an architect, author of more than 20 books, TEDx speaker and gospel reggae artist. She has taught goal setting for years, and her new planner, <em>From Goals to Gold</em>, is now on <a href="https://www.amazon.com/dp/B0HWNC2RLJ" style="color:var(--plum)">Amazon</a>.</p>
+  </div>
+</section>
+
+<section class="planner">
+  <img src="../assets/img/goals-to-gold-planner-cover.webp" alt="From Goals to Gold 2027 Goal-Setting Planner cover">
+  <div>
+    <h2>Want the full planner?</h2>
+    <p style="text-align:left">The session uses pages from <em>From Goals to Gold</em>, Nina's 2027 goal-setting planner for men and women: a page for every week, monthly reviews and four 90-day plans.</p>
+    <a class="btn" href="https://www.amazon.com/dp/B0HWNC2RLJ">Buy on Amazon (paperback)</a>
+    <a class="btn outline" href="https://wa.me/2347060941398?text=Hello%20Nina%2C%20I%27d%20like%20to%20order%20a%20printed%20copy%20of%20the%20From%20Goals%20to%20Gold%20Planner%202027.">In Nigeria: order a printed copy</a>
+    <p class="small" style="margin-top:8px">UK: <a href="https://www.amazon.co.uk/dp/B0HWNC2RLJ" style="color:var(--plum)">amazon.co.uk</a> · Canada: <a href="https://www.amazon.ca/dp/B0HWNC2RLJ" style="color:var(--plum)">amazon.ca</a></p>
   </div>
 </section>
 
