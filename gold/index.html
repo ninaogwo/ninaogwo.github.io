@@ -116,9 +116,11 @@ footer a{color:var(--plum)}
     <input id="w" type="tel" autocomplete="tel" placeholder="e.g. 0803 000 0000" required>
     <label for="e">Email (optional)</label>
     <input id="e" type="email" autocomplete="email">
+    <label for="g">What is the one thing you most want from 2027?</label>
+    <input id="g" required placeholder="e.g. grow my business, write my book, get promoted">
     <label for="r">Who invited you? (optional)</label>
     <input id="r">
-    <div class="err" id="err">Please enter your name and WhatsApp number.</div>
+    <div class="err" id="err">Please enter your name, WhatsApp number and what you want from 2027.</div>
     <button type="submit">Register on WhatsApp</button>
     <p class="small" style="margin-top:10px">This opens WhatsApp with your registration ready. Just press send, and Nina's team will confirm your seat.</p>
   </form>
@@ -134,9 +136,9 @@ footer a{color:var(--plum)}
 document.getElementById('f').addEventListener('submit',function(ev){
   ev.preventDefault();
   var n=document.getElementById('n').value.trim(),w=document.getElementById('w').value.trim(),
-      e=document.getElementById('e').value.trim(),r=document.getElementById('r').value.trim();
-  if(!n||!w){document.getElementById('err').style.display='block';return;}
-  var t='GOLD: Please register me for From Goals to Gold, Sat 9 Jan 2027.\nName: '+n+'\nWhatsApp: '+w+(e?'\nEmail: '+e:'')+'\nInvited by: '+(r||'-');
+      e=document.getElementById('e').value.trim(),r=document.getElementById('r').value.trim(),g=document.getElementById('g').value.trim();
+  if(!n||!w||!g){document.getElementById('err').style.display='block';return;}
+  var t='GOLD: Please register me for From Goals to Gold, Sat 9 Jan 2027.\nName: '+n+'\nWhatsApp: '+w+(e?'\nEmail: '+e:'')+'\nMy one thing for 2027: '+g+'\nInvited by: '+(r||'-');
   window.location.href='https://wa.me/2347060941398?text='+encodeURIComponent(t);
 });
 </script>
