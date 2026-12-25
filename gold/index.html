@@ -38,6 +38,7 @@ ul.ticks li:before{content:"✓";position:absolute;left:15px;top:9px;color:var(-
 .planner{display:flex;gap:20px;align-items:flex-start}.planner img{width:130px;height:auto;border-radius:6px;box-shadow:0 8px 20px rgba(41,25,46,.2);flex:none}
 .btn{display:block;text-align:center;margin-top:10px;background:var(--plum);color:var(--cream);font-weight:700;padding:12px 18px;border-radius:40px;text-decoration:none}.btn.outline{background:transparent;color:var(--plum);border:2px solid var(--plum)}
 @media(max-width:480px){.planner{flex-direction:column;align-items:center}.planner img{width:170px}}
+.spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:6px}.sp{display:block;text-align:center;text-decoration:none;background:var(--paper);border:2px solid var(--plum);border-radius:14px;padding:14px 8px;color:var(--plum)}.sp b{display:block;font-size:18px}.sp span{display:block;font-size:15px;color:var(--gold);font-weight:700;margin-top:2px}.sp:hover{background:var(--plum);color:var(--cream)}.sp.more{border-style:dashed}
 .picture{background:var(--plum);color:var(--cream);border-radius:16px;padding:24px 22px;margin-top:6px}
 .picture p{margin:0}
 .nina{display:flex;gap:18px;align-items:center}
@@ -63,7 +64,7 @@ footer a{color:var(--plum)}
     <p class="hook" style="text-align:center">One day to decide what you will build with 2027.</p>
     <div class="facts"><span>Saturday, 9 January 2027</span><span>·</span><span>10am – 3pm</span><span>·</span><span>Umuahia</span></div>
     <div class="facts"><span>No fee</span><span>·</span><span>Limited to 30 participants</span></div>
-    <a class="cta" href="#register">Register your seat</a>
+    <a class="cta" href="#register">Register your seat</a><br><a href="#sponsor" style="display:inline-block;margin-top:12px;color:var(--champ);font-size:15px">or sponsor a seat for someone &rarr;</a>
   </div>
 </header>
 
@@ -104,6 +105,19 @@ footer a{color:var(--plum)}
     <a class="btn outline" href="https://wa.me/2347060941398?text=Hello%20Nina%2C%20I%27d%20like%20to%20order%20a%20printed%20copy%20of%20the%20From%20Goals%20to%20Gold%20Planner%202027.">In Nigeria: order a printed copy</a>
     <p class="small" style="margin-top:8px">UK: <a href="https://www.amazon.co.uk/dp/B0HWNC2RLJ" style="color:var(--plum)">amazon.co.uk</a> · Canada: <a href="https://www.amazon.ca/dp/B0HWNC2RLJ" style="color:var(--plum)">amazon.ca</a></p>
   </div>
+</section>
+
+<section id="sponsor">
+  <h2>Pay it forward: sponsor a seat</h2>
+  <p>Can't be in the room, or want to bless someone else? <strong>&#8358;10,000 sponsors one person's seat</strong>: their workbook and refreshments for the day. Choose how many people you would like to sponsor.</p>
+  <div class="spgrid">
+      <a class="sp" href="https://wa.me/2347060941398?text=Hello%20Nina%2C%20I%20would%20like%20to%20SPONSOR%201%20seat%20%28%E2%82%A610%2C000%29%20for%20From%20Goals%20to%20Gold%2C%209%20Jan%202027.%20Please%20send%20me%20the%20payment%20details."><b>1 seat</b><span>₦10,000</span></a>
+      <a class="sp" href="https://wa.me/2347060941398?text=Hello%20Nina%2C%20I%20would%20like%20to%20SPONSOR%202%20seats%20%28%E2%82%A620%2C000%29%20for%20From%20Goals%20to%20Gold%2C%209%20Jan%202027.%20Please%20send%20me%20the%20payment%20details."><b>2 seats</b><span>₦20,000</span></a>
+      <a class="sp" href="https://wa.me/2347060941398?text=Hello%20Nina%2C%20I%20would%20like%20to%20SPONSOR%205%20seats%20%28%E2%82%A650%2C000%29%20for%20From%20Goals%20to%20Gold%2C%209%20Jan%202027.%20Please%20send%20me%20the%20payment%20details."><b>5 seats</b><span>₦50,000</span></a>
+      <a class="sp" href="https://wa.me/2347060941398?text=Hello%20Nina%2C%20I%20would%20like%20to%20SPONSOR%2010%20seats%20%28%E2%82%A6100%2C000%29%20for%20From%20Goals%20to%20Gold%2C%209%20Jan%202027.%20Please%20send%20me%20the%20payment%20details."><b>10 seats</b><span>₦100,000</span></a>
+      <a class="sp more" href="https://wa.me/2347060941398?text=Hello%20Nina%2C%20I%20would%20like%20to%20SPONSOR%20seats%20for%20From%20Goals%20to%20Gold%2C%209%20Jan%202027.%20Number%20of%20seats%3A%20"><b>More seats</b><span>you choose</span></a>
+  </div>
+  <p class="small" style="margin-top:10px">Tap an option and send the message. Nina will reply with the payment details and a thank-you.</p>
 </section>
 
 <section id="register">
