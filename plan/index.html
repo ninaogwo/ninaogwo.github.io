@@ -442,6 +442,7 @@ function render(){
   document.getElementById("part").textContent=s.part;
   nextBtn.textContent=s.next||"Next";
   backBtn.classList.toggle("hidden",step===0);
+  nextBtn.classList.toggle("hidden",step===steps.length-1);
   bind(); save(); window.scrollTo(0,0);
 }
 function bind(){
