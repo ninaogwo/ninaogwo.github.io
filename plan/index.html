@@ -74,12 +74,26 @@ select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12
 .p7 .lab{font-family:var(--serif);font-size:19px;color:var(--plum)}
 .p7 .lab small{font-style:italic;color:var(--muted);font-size:15.5px;margin-left:6px}
 /* hero */
-.hero{background:var(--plum);color:var(--cream);border-radius:20px;padding:30px 22px 26px;text-align:center;margin-bottom:6px}
+.hero{background:var(--plum);color:var(--cream);border-radius:20px;padding:28px 20px 24px;text-align:center;margin-bottom:6px;
+  background-image:linear-gradient(rgba(224,183,140,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(224,183,140,.07) 1px,transparent 1px);background-size:22px 22px}
 .hero .k{font-size:11.5px;letter-spacing:.24em;color:var(--champ);text-transform:uppercase}
-.hero .coverimg{display:block;width:60%;max-width:240px;height:auto;margin:18px auto 8px;border-radius:6px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
-.hero .h{font-family:var(--serif);font-size:30px;line-height:1.12;letter-spacing:-.02em;color:var(--cream);margin:18px 6px 0}
-.hero .by{font-size:11.5px;letter-spacing:.24em;color:var(--champ);margin-top:14px}
-.hero p{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.45;color:var(--champ);margin:14px 0 4px}
+.hero .h{font-family:var(--serif);font-size:31px;line-height:1.12;letter-spacing:-.02em;color:var(--cream);margin:14px 4px 0}
+.hero .by{font-size:11.5px;letter-spacing:.24em;color:var(--champ);margin-top:16px}
+.hero p{font-family:var(--serif);font-style:italic;font-size:18.5px;line-height:1.45;color:var(--champ);margin:12px 0 4px}
+.mock{position:relative;height:150px;margin:20px auto 6px;max-width:300px}
+.mq{position:absolute;left:0;right:0;background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 14px;text-align:left;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.mq .ml{display:block;font-family:var(--serif);font-size:16px;color:var(--plum);margin-bottom:8px}
+.mq.back{top:0;transform:rotate(-4deg) translateX(-10px);opacity:.8}
+.mq.back .line{display:block;height:8px;border-radius:4px;background:var(--sand);margin:6px 0}
+.mq.back .line.short{width:60%}
+.mq.front{top:58px;transform:rotate(2deg) translateX(8px)}
+.mq .dots{display:flex;gap:3px;justify-content:space-between}
+.mq .dots i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1px solid var(--champ);font-size:10px;line-height:20px;text-align:center;color:var(--muted)}
+.mq .dots i.on{background:var(--plum);border-color:var(--plum);color:var(--cream)}
+.path{display:flex;justify-content:space-between;gap:6px;margin:20px 0 0;position:relative}
+.path:before{content:"";position:absolute;top:14px;left:16%;right:16%;height:1px;background:rgba(224,183,140,.5)}
+.path div{flex:1;font-size:13px;line-height:1.25;color:var(--cream);position:relative}
+.path b{display:block;width:29px;height:29px;margin:0 auto 6px;border-radius:50%;background:var(--champ);color:var(--deep);font-family:var(--serif);font-weight:400;font-size:16px;line-height:29px}
 .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .journey div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .journey b{display:block;font-family:var(--serif);font-weight:400;color:var(--gold);font-size:22px}
@@ -181,18 +195,22 @@ const tx = (key, ph) => `<input type="text" data-bind="${key}" placeholder="${es
 
 /* ================= STEPS ================= */
 const ALL_STEPS = [
-{part:"", next:"Let's begin", r:()=>`
+{part:"", next:"Start my plan", r:()=>`
   <div class="hero">
-    <div class="k">A FREE GUIDED JOURNEY</div>
-    <img class="coverimg" src="../assets/img/goals-to-gold-planner-cover.webp" alt="From Goals to Gold 2027 planner cover" width="250" height="357" alt="From Goals to Gold Planner 2027 by Nina Ogwo">
+    <div class="k">Free · about 15 minutes</div>
     <div class="h">Plan your ${YEAR} from who God made you to be.</div>
-    <p>Go back to your Maker.<br>Go forward to your future self.<br>Plan back to today.</p>
+    <p>Answer a few honest questions. Leave with your own one-page Gold plan.</p>
+    <div class="mock" aria-hidden="true">
+      <div class="mq back"><span class="ml">I was made to…</span><span class="line"></span><span class="line short"></span></div>
+      <div class="mq front"><span class="ml">How would you rate your ${YEAR-1}?</span>
+        <span class="dots">${[...Array(10)].map((_,k)=>`<i class="${k===6?'on':''}">${k+1}</i>`).join("")}</span></div>
+    </div>
+    <div class="path"><div><b>1</b>Look back</div><div><b>2</b>Look forward</div><div><b>3</b>Plan to today</div></div>
     <div class="by">WITH NINA OGWO</div>
   </div>
   <p class="lead" style="margin-top:18px">Dear Visionary, how are you? Most of us set our goals from where we are standing today. This year, we are going to do it differently. In about 15 minutes you will walk the same journey I have taught for years, and leave with your own one-page Gold plan.</p>
-  <div class="journey"><div><b>1</b><span>Look back</span></div><div><b>2</b><span>Look forward</span></div><div><b>3</b><span>Plan to today</span></div></div>
   <div class="card"><label class="q" for="nm">What should I call you?</label>${tx("name","Your first name")}</div>
-  <div class="note">Find a quiet corner and be honest. Your answers stay <b>on your phone</b>, and you can stop and come back later. At the end, I'll ask for your email so I can send you your 90-day check-in.</div>`},
+  <div class="note">Find a quiet corner and be honest. You can stop and come back later.</div>`},
 
 {part:"Before we begin", r:()=>`
   <div class="kicker">Before we begin</div>
@@ -320,8 +338,7 @@ const ALL_STEPS = [
     <input type="text" id="gHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <label class="consent"><input type="checkbox" id="gOk" ${S.consent?"checked":""}> Yes, Nina Ogwo may email me my 90-day check-in and occasional notes. I can unsubscribe at any time.</label>
     <div class="err hidden" id="gErr"></div>
-  </div>
-  <div class="note">Only your name and email come to me. Your answers stay on your phone.</div>`},
+  </div>`},
 
 {part:"Your Gold plan", next:"Start again", r:()=>FULL?planHTML():planLite()}
 ];
