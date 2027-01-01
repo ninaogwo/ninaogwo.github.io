@@ -485,7 +485,7 @@ function sendLead(name, email){
   const b=new URLSearchParams();
   if(GFORM_NAME) b.append(GFORM_NAME,name);
   b.append(GFORM_EMAIL,email);
-  if(GFORM_SOURCE) b.append(GFORM_SOURCE,"Plan tool "+YEAR+(location.search?" "+location.search:""));
+  if(GFORM_SOURCE) b.append(GFORM_SOURCE,"Plan tool "+YEAR+" · "+((new URLSearchParams(location.search)).get("from")||"direct"));
   return fetch(GFORM_ACTION,{method:"POST",mode:"no-cors",body:b}).then(()=>true).catch(()=>false);
 }
 function gateOK(){
