@@ -480,12 +480,32 @@ function bind(){
   const pb=document.getElementById("printBtn"); if(pb) pb.onclick=()=>window.print();
   const rb=document.getElementById("resetBtn"); if(rb) rb.onclick=()=>{ if(rb.dataset.armed){ S=blank(); step=0; render(); } else { rb.dataset.armed="1"; rb.textContent="Tap again to clear everything"; } };
 }
+/* Where did this visitor come from? One link everywhere: we read the app/referrer ourselves.
+   Saved on the first visit, so it survives page reloads. */
+(function(){ try{
+  if(localStorage.getItem(KEY+"-from")) return;
+  const ua=navigator.userAgent||"", ref=(document.referrer||"").toLowerCase(), q=(new URLSearchParams(location.search)).get("from");
+  let f = q ? q
+    : /Instagram/i.test(ua) || /instagram\.com/.test(ref) ? "instagram"
+    : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) || /facebook\.com|fb\.me/.test(ref) ? "facebook"
+    : /LinkedInApp/i.test(ua) || /linkedin\.com|lnkd\.in/.test(ref) ? "linkedin"
+    : /WhatsApp/i.test(ua) || /whatsapp/.test(ref) ? "whatsapp"
+    : /TikTok|musical_ly|BytedanceWebview/i.test(ua) || /tiktok\.com/.test(ref) ? "tiktok"
+    : /Twitter/i.test(ua) || /t\.co|twitter\.com|x\.com/.test(ref) ? "x"
+    : /google\./.test(ref) ? "google"
+    : /youtube\.com|youtu\.be/.test(ref) ? "youtube"
+    : /ninaogwo\.com/.test(ref) ? "ninaogwo.com"
+    : ref ? ref.replace(/^https?:\/\//,"").split("/")[0]
+    : "direct (WhatsApp, typed or saved link)";
+  localStorage.setItem(KEY+"-from", f);
+}catch(e){} })();
+function whereFrom(){ try{ return localStorage.getItem(KEY+"-from")||"direct"; }catch(e){ return "unknown"; } }
 function sendLead(name, email){
   if(!GFORM_ACTION || !GFORM_EMAIL) return Promise.resolve(false);
   const b=new URLSearchParams();
   if(GFORM_NAME) b.append(GFORM_NAME,name);
   b.append(GFORM_EMAIL,email);
-  if(GFORM_SOURCE) b.append(GFORM_SOURCE,"Plan tool "+YEAR+" · "+((new URLSearchParams(location.search)).get("from")||"direct"));
+  if(GFORM_SOURCE) b.append(GFORM_SOURCE,"Plan tool "+YEAR+" · "+whereFrom());
   return fetch(GFORM_ACTION,{method:"POST",mode:"no-cors",body:b}).then(()=>true).catch(()=>false);
 }
 function gateOK(){
